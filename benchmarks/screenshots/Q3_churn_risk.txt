@@ -1,0 +1,11 @@
+                                                           QUERY PLAN                                                            
+---------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using idx_members_churn_risk on members  (cost=0.29..8.32 rows=1 width=69) (actual time=0.012..0.013 rows=0 loops=1)
+   Index Cond: (last_checkin_at < (now() - '45 days'::interval))
+   Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=148
+ Planning Time: 0.802 ms
+ Execution Time: 0.046 ms
+(7 rows)
+

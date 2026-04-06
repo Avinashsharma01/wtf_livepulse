@@ -1,0 +1,31 @@
+                                                                    QUERY PLAN                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=163.53..163.56 rows=10 width=71) (actual time=1.248..1.252 rows=10 loops=1)
+   Sort Key: (COALESCE(sum(p.amount), '0'::numeric)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=94
+   ->  HashAggregate  (cost=163.24..163.36 rows=10 width=71) (actual time=1.203..1.209 rows=10 loops=1)
+         Group Key: g.id
+         Batches: 1  Memory Usage: 24kB
+         Buffers: shared hit=91
+         ->  Hash Right Join  (cost=41.31..155.63 rows=1522 width=44) (actual time=0.136..0.859 rows=1535 loops=1)
+               Hash Cond: (p.gym_id = g.id)
+               Buffers: shared hit=91
+               ->  Bitmap Heap Scan on payments p  (cost=40.08..148.72 rows=1522 width=21) (actual time=0.105..0.495 rows=1535 loops=1)
+                     Recheck Cond: (paid_at >= (now() - '30 days'::interval))
+                     Heap Blocks: exact=82
+                     Buffers: shared hit=90
+                     ->  Bitmap Index Scan on idx_payments_date  (cost=0.00..39.70 rows=1522 width=0) (actual time=0.091..0.091 rows=1535 loops=1)
+                           Index Cond: (paid_at >= (now() - '30 days'::interval))
+                           Buffers: shared hit=8
+               ->  Hash  (cost=1.10..1.10 rows=10 width=39) (actual time=0.015..0.016 rows=10 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on gyms g  (cost=0.00..1.10 rows=10 width=39) (actual time=0.006..0.007 rows=10 loops=1)
+                           Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=183
+ Planning Time: 1.075 ms
+ Execution Time: 1.367 ms
+(27 rows)
+

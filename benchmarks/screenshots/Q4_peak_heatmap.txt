@@ -1,0 +1,19 @@
+                                                                  QUERY PLAN                                                                  
+----------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=21.10..21.41 rows=124 width=32) (actual time=0.086..0.091 rows=124 loops=1)
+   Sort Key: day_of_week, hour_of_day
+   Sort Method: quicksort  Memory: 33kB
+   Buffers: shared hit=16
+   ->  Bitmap Heap Scan on gym_hourly_stats  (cost=5.24..16.79 rows=124 width=32) (actual time=0.019..0.035 rows=124 loops=1)
+         Recheck Cond: (gym_id = '7e73bf1b-2ef1-4a8b-9b52-fabe2052c873'::uuid)
+         Heap Blocks: exact=10
+         Buffers: shared hit=13
+         ->  Bitmap Index Scan on idx_gym_hourly_stats_unique  (cost=0.00..5.21 rows=124 width=0) (actual time=0.011..0.011 rows=125 loops=1)
+               Index Cond: (gym_id = '7e73bf1b-2ef1-4a8b-9b52-fabe2052c873'::uuid)
+               Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=95
+ Planning Time: 0.393 ms
+ Execution Time: 0.145 ms
+(15 rows)
+
